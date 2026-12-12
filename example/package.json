@@ -1,0 +1,20 @@
+{
+  "name": "offerzy-capacitor-example",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "sync": "npm run build && cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/ios": "9.2.0",
+    "@capacitor/core": "9.2.0",
+    "@offerzy/capacitor": "file:.."
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.0",
+    "vite": "^8.0.0"
+  }
+}

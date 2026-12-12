@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.tgz
+.gradle/
+.swiftpm/
+.build/
+build/
+DerivedData/
+.DS_Store
+example/android/
+example/ios/
+android/local.properties
+Package.resolved
+# Local Android SDK builds (scripts/vendor-native.mjs); the published package uses the CDN
+android/maven/

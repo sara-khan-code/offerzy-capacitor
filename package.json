@@ -1,0 +1,69 @@
+{
+  "name": "@offerzy/capacitor",
+  "version": "0.1.0",
+  "description": "Offerzy's native offerwall for Capacitor on Android and iOS",
+  "author": "Sara Khan <sara@offerzy.io>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sara-khan-code/offerzy-capacitor.git"
+  },
+  "homepage": "https://documentation.offerzy.io/sdk/capacitor",
+  "bugs": {
+    "url": "https://github.com/sara-khan-code/offerzy-capacitor/issues"
+  },
+  "keywords": [
+    "capacitor",
+    "capacitor-plugin",
+    "offerwall",
+    "offerzy",
+    "rewarded",
+    "ios",
+    "android"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "android/src/main",
+    "android/build.gradle",
+    "ios/Sources",
+    "Package.swift",
+    "OfferzyCapacitor.podspec"
+  ],
+  "capacitor": {
+    "ios": {
+      "src": "ios/Sources/Bridge"
+    },
+    "android": {
+      "src": "android"
+    }
+  },
+  "scripts": {
+    "build": "tsc && esbuild src/index.ts --bundle --platform=neutral --external:@capacitor/core --format=cjs --outfile=dist/index.cjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "vendor": "node scripts/vendor-native.mjs",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "@capacitor/core": "^8.0.0 || ^9.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/core": "9.2.0",
+    "esbuild": "^0.27.0",
+    "typescript": "~6.0.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

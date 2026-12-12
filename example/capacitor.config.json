@@ -1,0 +1,5 @@
+{
+  "appId": "io.offerzy.capacitor.sample",
+  "appName": "Offerzy Example",
+  "webDir": "dist"
+}

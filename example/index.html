@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Offerzy SDK test</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>Offerzy</h1>
+    <p id="version" role="status">Connecting to the native SDK…</p>
+    <form>
+      <label>Placement public key<input name="key" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ofzy_live_…" required></label>
+      <label>User ID<input name="user" autocomplete="off" autocapitalize="off" spellcheck="false" value="example-user-1" required></label>
+      <label>Offer ID (optional)<input name="offer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ofzy_offer_…"></label>
+      <button disabled>Open offerwall</button>
+    </form>
+    <button type="button" id="check" disabled>Test a missing user</button>
+    <h2>Events</h2>
+    <ol aria-live="polite"></ol>
+  </main>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
