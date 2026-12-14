@@ -39,27 +39,36 @@ class MissingBridge extends WebPlugin implements NativeBridge {
 
 export function createOfferzy(native: NativeBridge | null, platform: string): OfferzyPlugin {
   const bridge: NativeBridge = native ?? new MissingBridge(platform);
+  const configure: OfferzyPlugin['configure'] = options => {
+    const value = options?.placementKey;
+    const key = typeof value === 'string' ? value.trim() : '';
+    // Keep secrets out of Capacitor's bridge logs. An empty key also invalidates a previous configuration.
+    return bridge.configure({ placementKey: /^ofzy_(sk|api|pb)_/i.test(key) ? '' : key });
+  };
+  const setUser: OfferzyPlugin['setUser'] = userId =>
+    // Clear a stale identity even when an untyped caller passes an invalid value.
+    bridge.setUser({ userId: userId === null || typeof userId === 'string' ? userId : '' });
+  const show: OfferzyPlugin['show'] = async (options = {}) => {
+    const clean: ShowOptions = {};
+    for (const field of ['offerId', 'sub1', 'sub2', 'sub3', 'sub4', 'sub5'] as const) {
+      const value = options?.[field];
+      if (typeof value === 'string' && value.length > 0) clean[field] = value;
+    }
+    return (await bridge.show(clean)).opened;
+  };
   return {
-    version: '0.1.0',
+    version: '0.2.0',
     async nativeVersion() { return (await bridge.nativeVersion()).version; },
-    configure(options) {
-      const value = options?.placementKey;
-      const key = typeof value === 'string' ? value.trim() : '';
-      // Keep secrets out of Capacitor's bridge logs. An empty key also invalidates a previous configuration.
-      return bridge.configure({ placementKey: /^ofzy_(sk|api|pb)_/i.test(key) ? '' : key });
+    // One call: the key, the user, then the wall. Unbound use (`const { open } = Offerzy`) works too.
+    async open(options) {
+      const { placementKey, userId, ...rest } = options ?? ({} as Parameters<OfferzyPlugin['open']>[0]);
+      await configure({ placementKey });
+      await setUser(userId);
+      return show(rest);
     },
-    setUser(userId) {
-      // Clear a stale identity even when an untyped caller passes an invalid value.
-      return bridge.setUser({ userId: userId === null || typeof userId === 'string' ? userId : '' });
-    },
-    async show(options = {}) {
-      const clean: ShowOptions = {};
-      for (const field of ['offerId', 'sub1', 'sub2', 'sub3', 'sub4', 'sub5'] as const) {
-        const value = options?.[field];
-        if (typeof value === 'string' && value.length > 0) clean[field] = value;
-      }
-      return (await bridge.show(clean)).opened;
-    },
+    configure,
+    setUser,
+    show,
     close: () => bridge.close(),
     async isShowing() { return (await bridge.isShowing()).showing; },
     setLogLevel: level => bridge.setLogLevel({ level }),

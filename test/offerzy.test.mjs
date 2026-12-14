@@ -96,3 +96,20 @@ test('forwards options, native results, events and listener removal', async () =
   assert.equal(await sdk.show(), false);
   await assert.rejects(sdk.addListener('typo', () => {}), TypeError);
 });
+
+test('open sets the key and the user, then shows, in one call (also unbound)', async () => {
+  const native = new FakeNative();
+  const { open } = createOfferzy(native, 'android');
+  assert.equal(await open({ placementKey: ' ofzy_live_1 ', userId: 'user-1', offerId: '', sub1: 'home' }), true);
+  assert.deepEqual(native.calls, [
+    ['configure', { placementKey: 'ofzy_live_1' }],
+    ['setUser', { userId: 'user-1' }],
+    ['show', { sub1: 'home' }],
+  ]);
+});
+
+test('open keeps secrets out of the bridge', async () => {
+  const native = new FakeNative();
+  await createOfferzy(native, 'ios').open({ placementKey: 'ofzy_sk_secret', userId: 'user-1' });
+  assert.deepEqual(native.calls[0], ['configure', { placementKey: '' }]);
+});

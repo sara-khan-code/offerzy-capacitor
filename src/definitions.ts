@@ -41,6 +41,11 @@ export interface OfferzyPlugin {
   readonly version: string;
   /** An empty string means that the native plugin is missing. */
   nativeVersion(): Promise<string>;
+  /**
+   * Opens the wall for `userId` in one call: `configure`, `setUser`, then `show`. The same key works on
+   * Android, iOS and the web. True when presentation starts; listen for errors while offers load.
+   */
+  open(options: { placementKey: string; userId: string } & ShowOptions): Promise<boolean>;
   configure(options: { placementKey: string }): Promise<void>;
   /** Set your signed-in user's ID. Pass null on logout to close the wall. */
   setUser(userId: string | null): Promise<void>;

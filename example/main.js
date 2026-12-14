@@ -28,9 +28,7 @@ form.addEventListener('submit', async event => {
   event.preventDefault();
   const data = new FormData(form);
   try {
-    await Offerzy.configure({ placementKey: data.get('key') });
-    await Offerzy.setUser(data.get('user'));
-    await Offerzy.show({ offerId: data.get('offer'), sub1: 'capacitor_sample' });
+    await Offerzy.open({ placementKey: data.get('key'), userId: data.get('user'), offerId: data.get('offer'), sub1: 'capacitor_sample' });
   } catch (error) {
     log(error.message);
   }
