@@ -27,5 +27,5 @@ dependencies {
     implementation project(':capacitor-android')
     def appCompat = rootProject.ext.has('androidxAppCompatVersion') ? rootProject.ext.androidxAppCompatVersion : '1.7.1'
     implementation "androidx.appcompat:appcompat:$appCompat"
-    implementation 'io.offerzy:offerwall:0.1.3'
+    implementation 'io.offerzy:offerwall:0.2.0'
 }

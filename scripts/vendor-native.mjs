@@ -2,7 +2,7 @@
 import { copyFileSync, cpSync, mkdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-const version = '0.1.3';
+const version = '0.2.0';
 const artifact = 'io/offerzy/offerwall/' + version;
 const repo = resolve('../offerzy-android/build/repo', artifact);
 const ios = resolve('../offerzy-ios/Sources/Offerzy');

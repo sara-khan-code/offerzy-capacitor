@@ -1,8 +1,8 @@
 # @offerzy/capacitor
 
 Open Offerzy’s native offerwall in a Capacitor 8 or 9 app on Android and iOS.
-It contains the Offerzy iOS SDK 0.1.3 and its privacy manifest; on Android it
-uses `io.offerzy:offerwall` 0.1.3 from Offerzy's Maven repository. Install only
+It contains the Offerzy iOS SDK 0.2.0 and its privacy manifest; on Android it
+uses `io.offerzy:offerwall` 0.2.0 from Offerzy's Maven repository. Install only
 this plugin in your app, not the native SDKs as well.
 
 Full guide: **https://documentation.offerzy.io/sdk/capacitor**
