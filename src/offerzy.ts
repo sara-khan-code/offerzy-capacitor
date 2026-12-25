@@ -57,7 +57,7 @@ export function createOfferzy(native: NativeBridge | null, platform: string): Of
     return (await bridge.show(clean)).opened;
   };
   return {
-    version: '0.2.0',
+    version: '0.2.1',
     async nativeVersion() { return (await bridge.nativeVersion()).version; },
     // One call: the key, the user, then the wall. Unbound use (`const { open } = Offerzy`) works too.
     async open(options) {
